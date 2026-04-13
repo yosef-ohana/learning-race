@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.example.learningrace.entity">
+
+    <class name="UserEntity" table="users">
+        <id name="id" column="id" type="long">
+            <generator class="native"/>
+        </id>
+
+        <property name="role" column="role">
+            <type name="org.hibernate.type.EnumType">
+                <param name="enumClass">com.example.learningrace.enums.UserRole</param>
+                <param name="useNamed">true</param>
+            </type>
+        </property>
+
+        <property name="displayName" column="display_name" type="string"/>
+        <property name="loginName" column="login_name" type="string"/>
+        <property name="passwordHash" column="password_hash" type="string"/>
+        <property name="token" column="token" type="string"/>
+        <property name="active" column="active" type="boolean"/>
+        <property name="createdAt" column="created_at" type="timestamp"/>
+    </class>
+
+    <class name="RaceEntity" table="races">
+        <id name="id" column="id" type="long">
+            <generator class="native"/>
+        </id>
+
+        <property name="roomCode" column="room_code" type="string"/>
+        <property name="teacherUserId" column="teacher_user_id" type="long"/>
+        <property name="title" column="title" type="string"/>
+
+        <property name="status" column="status">
+            <type name="org.hibernate.type.EnumType">
+                <param name="enumClass">com.example.learningrace.enums.RaceStatus</param>
+                <param name="useNamed">true</param>
+            </type>
+        </property>
+
+        <property name="maxParticipants" column="max_participants" type="integer"/>
+        <property name="trackLength" column="track_length" type="integer"/>
+        <property name="startedAt" column="started_at" type="timestamp"/>
+        <property name="endedAt" column="ended_at" type="timestamp"/>
+        <property name="winnerUserId" column="winner_user_id" type="long"/>
+        <property name="createdAt" column="created_at" type="timestamp"/>
+    </class>
+
+    <class name="RaceParticipantEntity" table="race_participants">
+        <id name="id" column="id" type="long">
+            <generator class="native"/>
+        </id>
+
+        <property name="raceId" column="race_id" type="long"/>
+        <property name="userId" column="user_id" type="long"/>
+        <property name="joinOrder" column="join_order" type="integer"/>
+        <property name="position" column="position" type="integer"/>
+        <property name="points" column="points" type="integer"/>
+        <property name="decisionMeter" column="decision_meter" type="integer"/>
+        <property name="speedMultiplier" column="speed_multiplier" type="double"/>
+        <property name="freezeUntil" column="freeze_until" type="timestamp"/>
+        <property name="isBehindEligible" column="is_behind_eligible" type="boolean"/>
+        <property name="finished" column="finished" type="boolean"/>
+        <property name="finishRank" column="finish_rank" type="integer"/>
+        <property name="lastActionAt" column="last_action_at" type="timestamp"/>
+    </class>
+
+    <class name="QuestionTemplateEntity" table="question_templates">
+        <id name="id" column="id" type="long">
+            <generator class="native"/>
+        </id>
+
+        <property name="subject" column="subject" type="string"/>
+        <property name="templateType" column="template_type" type="string"/>
+        <property name="operator" column="operator" type="string"/>
+        <property name="difficulty" column="difficulty" type="integer"/>
+        <property name="minValue" column="min_value" type="integer"/>
+        <property name="maxValue" column="max_value" type="integer"/>
+        <property name="baseTimeSeconds" column="base_time_seconds" type="integer"/>
+        <property name="isActive" column="is_active" type="boolean"/>
+    </class>
+
+    <class name="RaceQuestionEntity" table="race_questions">
+        <id name="id" column="id" type="long">
+            <generator class="native"/>
+        </id>
+
+        <property name="raceId" column="race_id" type="long"/>
+        <property name="participantId" column="participant_id" type="long"/>
+        <property name="templateId" column="template_id" type="long"/>
+        <property name="questionText" column="question_text" type="string"/>
+        <property name="correctAnswer" column="correct_answer" type="string"/>
+        <property name="difficulty" column="difficulty" type="integer"/>
+
+        <property name="branchType" column="branch_type">
+            <type name="org.hibernate.type.EnumType">
+                <param name="enumClass">com.example.learningrace.enums.BranchType</param>
+                <param name="useNamed">true</param>
+            </type>
+        </property>
+
+        <property name="issuedAt" column="issued_at" type="timestamp"/>
+        <property name="expiresAt" column="expires_at" type="timestamp"/>
+        <property name="answeredAt" column="answered_at" type="timestamp"/>
+        <property name="isAnswered" column="is_answered" type="boolean"/>
+        <property name="wasCorrect" column="was_correct" type="boolean"/>
+        <property name="helpUsed" column="help_used" type="boolean"/>
+    </class>
+
+</hibernate-mapping>
